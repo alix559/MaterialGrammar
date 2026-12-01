@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "skills": {
+    "benchmark-model": {
+      "source": "modular/skills",
+      "sourceType": "github",
+      "skillPath": "benchmark-model/SKILL.md",
+      "computedHash": "a7d0a85ed313cae7a625a60936c68f3149e8d209b0a4fdd2e766ce3ccb28f70d"
+    },
+    "debug-model": {
+      "source": "modular/skills",
+      "sourceType": "github",
+      "skillPath": "debug-model/SKILL.md",
+      "computedHash": "8aa63554e95e75c57d8129ad06c198efcaab0db77c47341d21c0f806eb1353c0"
+    },
+    "eval-model": {
+      "source": "modular/skills",
+      "sourceType": "github",
+      "skillPath": "eval-model/SKILL.md",
+      "computedHash": "c69ae6fa3757222ade793fcd5c680c9407f22ee298d55122fae38867679bcbd4"
+    },
+    "import-model": {
+      "source": "modular/skills",
+      "sourceType": "github",
+      "skillPath": "import-model/SKILL.md",
+      "computedHash": "a13d7d75c2605893a9efe484fc0ffdac36e80ba5919b74b2d1f7b2939b4727e2"
+    },
+    "migrate-max-v2-to-v3": {
+      "source": "modular/skills",
+      "sourceType": "github",
+      "skillPath": "migrate-max-v2-to-v3/SKILL.md",
+      "computedHash": "e45ba290b35efb5b4f706b00cc14e3d56b78d397edda1d57c78a344923caa6b5"
+    },
+    "profile-model": {
+      "source": "modular/skills",
+      "sourceType": "github",
+      "skillPath": "profile-model/SKILL.md",
+      "computedHash": "949c69da0854bf03fdbe5eae5444f5cbbabab79cfe47e58a3437022ef18574ac"
+    },
+    "serve-model": {
+      "source": "modular/skills",
+      "sourceType": "github",
+      "skillPath": "serve-model/SKILL.md",
+      "computedHash": "4e3d549c305c75f97eff7f04708de3cdf52997c103ddf89ef38a5a297bf53117"
+    }
+  }
+}

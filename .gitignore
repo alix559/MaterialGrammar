@@ -1,0 +1,8 @@
+.pixi/
+build/
+vendor/trealla/
+*.o
+*.d
+*.a
+*.so
+*.dylib
