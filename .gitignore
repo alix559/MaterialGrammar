@@ -1,6 +1,11 @@
 .pixi/
 build/
+dist/
+*.egg-info/
 vendor/trealla/
+python/material_grammar/_native/
+__pycache__/
+*.pyc
 *.o
 *.d
 *.a

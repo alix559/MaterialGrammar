@@ -1,0 +1,7 @@
+include pyproject.toml
+include setup.py
+recursive-include c_shim *
+recursive-include prolog *.pl
+recursive-include scripts *.py
+recursive-include src *.mojo
+recursive-include python/material_grammar *.py

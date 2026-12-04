@@ -174,6 +174,77 @@ struct TreallaEngine(Movable):
         """Return Trealla runtime live allocated byte count."""
         return self._ffi.live_allocated_bytes()
 
+    def _stream_open_bridge(
+        mut self, bridge_call: String
+    ) raises -> Tuple[Int, Optional[String]]:
+        var subq = 0
+        var cap = self._ffi.query_open(self._pl, bridge_call, subq)
+        if cap.status <= 0 or not cap.output:
+            self._ffi.query_close(subq)
+            if cap.status < 0:
+                raise Error("Prolog query failed to start")
+            return (0, None)
+
+        var env = parse_envelope(cap.output)
+        if env.is_error():
+            self._ffi.query_close(subq)
+            raise Error(t"Prolog error: {env.error_message}")
+        if env.is_fail():
+            self._ffi.query_close(subq)
+            return (0, None)
+        return (subq, env.result_json)
+
+    def stream_open(
+        mut self, goal: StringSlice
+    ) raises -> Tuple[Int, Optional[String]]:
+        """Open a low-level streaming cursor and return `(subq_handle, first_json)`."""
+        self._ensure_open()
+        var escaped = escape_prolog_string(goal)
+        var call_str = String(t"bridge:bridge_query_stream({escaped}).")
+        return self._stream_open_bridge(call_str)
+
+    def stream_open_with_json(
+        mut self, goal: StringSlice, json_input: StringSlice
+    ) raises -> Tuple[Int, Optional[String]]:
+        """Open a low-level streaming cursor with JSON bound to `Input`."""
+        self._ensure_open()
+        var escaped_goal = escape_prolog_string(goal)
+        var escaped_json = escape_prolog_string(json_input)
+        var call_str = String(
+            t"bridge:bridge_query_stream_with_json({escaped_goal}, {escaped_json})."
+        )
+        return self._stream_open_bridge(call_str)
+
+    def stream_next(
+        mut self, subq_handle: Int
+    ) raises -> Tuple[Int, Optional[String]]:
+        """Advance a low-level streaming cursor, returning `(next_handle, next_json)`."""
+        self._ensure_open()
+        if subq_handle == 0:
+            return (0, None)
+
+        var subq = subq_handle
+        var cap = self._ffi.query_next(self._pl, subq)
+        if cap.status <= 0 or not cap.output:
+            if cap.status < 0:
+                raise Error("Prolog error during backtracking redo")
+            return (0, None)
+
+        var env = parse_envelope(cap.output)
+        if env.is_error():
+            self._ffi.query_close(subq)
+            raise Error(t"Prolog error: {env.error_message}")
+        if env.is_fail():
+            self._ffi.query_close(subq)
+            return (0, None)
+        return (subq, env.result_json)
+
+    def stream_close(mut self, subq_handle: Int):
+        """Close a low-level streaming cursor early (idempotent)."""
+        if self._pl != 0 and subq_handle != 0:
+            var subq = subq_handle
+            self._ffi.query_close(subq)
+
 
 struct QueryIter[origin: MutOrigin](IterableOwned, Iterator, Movable):
     """Stateful lazy backtracking iterator over a Trealla `pl_sub_query*`.

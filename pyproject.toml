@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "material-grammar"
+version = "0.1.0"
+description = "Trealla Prolog embedded via Mojo, with Python API and Jupyter cell magics (%%prolog)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+jupyter = [
+    "ipython>=8.0",
+    "ipykernel>=6.0",
+    "jupyterlab>=4.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ipython>=8.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+packages = ["material_grammar"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+material_grammar = ["_native/*", "*.so"]
