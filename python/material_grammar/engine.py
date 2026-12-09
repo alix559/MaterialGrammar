@@ -196,7 +196,7 @@ def _load_extension():
     except ImportError as exc:
         raise ImportError(
             "Could not import the compiled Mojo extension `material_grammar._trealla`. "
-            "Build and install the package with `pip install -e .` (or `pixi run build-py`)."
+            "Build and install the package with `pip install -e .` (or `pixi run install`)."
         ) from exc
 
 
