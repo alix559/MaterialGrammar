@@ -9,9 +9,10 @@ version = "0.1.0"
 build-native = { cmd = "make -C c_shim", inputs = ["c_shim/Makefile", "c_shim/*.c", "c_shim/*.h"], outputs = ["build/libtrealla.*"] }
 build-py = { cmd = "python scripts/build_native.py", depends-on = ["build-native"], inputs = ["src/trealla/*.mojo", "prolog/bridge.pl", "scripts/build_native.py", "build/libtrealla.*"], outputs = ["python/material_grammar/_trealla*.so", "python/material_grammar/_native/*"] }
 install-py = { cmd = "pip install --no-build-isolation --no-deps -e .", depends-on = ["build-native"], inputs = ["pyproject.toml", "setup.py", "src/trealla/*.mojo", "prolog/bridge.pl", "scripts/build_native.py", "build/libtrealla.*"], outputs = ["python/material_grammar/_trealla*.so", "python/material_grammar/_native/*"] }
+install = { cmd = "python -m ipykernel install --sys-prefix --name material-grammar --display-name 'Material Grammar' && python -m ipykernel install --user --name material-grammar --display-name 'Material Grammar'", depends-on = ["install-py"] }
 wheel = { cmd = "pip wheel --no-build-isolation --no-deps -w dist .", depends-on = ["build-native"] }
-lab = { cmd = "jupyter lab examples/london_underground.ipynb", depends-on = ["install-py"] }
-notebook = { cmd = "jupyter lab", depends-on = ["install-py"] }
+lab = { cmd = "jupyter lab examples/london_underground.ipynb", depends-on = ["install"] }
+notebook = { cmd = "jupyter lab", depends-on = ["install"] }
 smoke = { cmd = "mojo run --Werror -I src examples/smoke_test.mojo", depends-on = ["build-native"] }
 test = { cmd = "mojo run --Werror -I src tests/test_trealla.mojo", depends-on = ["build-native"] }
 test-py = { cmd = "python -m unittest discover -s tests -p 'test_python_*.py' -v", depends-on = ["install-py"] }
